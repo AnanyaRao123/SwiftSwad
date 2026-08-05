@@ -10,18 +10,19 @@ import {
   updateOrderStatus,
   getAllUsers,
 } from "../controllers/adminController.js";
+import adminAuth from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
 router.post("/login", adminLogin);
 
-router.get("/foods", getAllFoods);
-router.get("/foods/:id", getFoodById);
-router.post("/foods", addFood);
-router.put("/foods/:id", updateFood);
-router.delete("/foods/:id", deleteFood);
+router.get("/foods", adminAuth, getAllFoods);
+router.get("/foods/:id", adminAuth, getFoodById);
+router.post("/foods", adminAuth, addFood);
+router.put("/foods/:id", adminAuth, updateFood);
+router.delete("/foods/:id", adminAuth, deleteFood);
 
-router.get("/orders", getAllOrders);
-router.put("/orders/:id", updateOrderStatus);
-router.get("/users", getAllUsers);
+router.get("/orders", adminAuth, getAllOrders);
+router.put("/orders/:id", adminAuth, updateOrderStatus);
+router.get("/users", adminAuth, getAllUsers);
 export default router;

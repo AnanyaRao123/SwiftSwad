@@ -12,6 +12,7 @@ import EditFood from "./pages/admin/EditFood";
 import AdminOrders from "./pages/admin/Orders";
 import Users from "./pages/admin/Users";
 import AdminLogin from "./pages/admin/AdminLogin";
+import AdminProtectedRoute from "./components/AdminProtectedRoute.jsx";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
       <Route path="/admin/orders" element={<AdminOrders />} />
       <Route path="/admin/users" element={<Users />} />
       <Route path="/admin/login" element={<AdminLogin />} />
+      
     </Routes>
   );
 }

@@ -1,7 +1,15 @@
 const API_URL = "http://localhost:5000/api/admin";
 
+const getToken = () => {
+  return localStorage.getItem("adminToken");
+};
+
 export const getOrders = async () => {
-  const response = await fetch(`${API_URL}/orders`);
+  const response = await fetch(`${API_URL}/orders`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+    },
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch orders");
@@ -15,6 +23,7 @@ export const updateOrderStatus = async (id, status) => {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`,
     },
     body: JSON.stringify({ status }),
   });

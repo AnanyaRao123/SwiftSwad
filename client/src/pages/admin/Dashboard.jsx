@@ -1,36 +1,71 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import "../../styles/adminDashboard.css";
 
 function Dashboard() {
+  const navigate = useNavigate();
+
+  const admin = JSON.parse(localStorage.getItem("admin") || "null");
+  const handleLogout = () => {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
+
+    navigate("/admin/login");
+  };
+
   return (
-    <div style={{ padding: "40px" }}>
-      <h1>SwiftSwad Admin Dashboard</h1>
+    <div className="dashboard">
 
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
-        gap: "20px",
-        marginTop: "30px"
-      }}>
+      <div className="sidebar">
+        <h2>SwiftSwad</h2>
 
-        <Link to="/admin/foods">
-          <button style={{width:"100%",padding:"20px"}}>
-            🍔 Manage Foods
-          </button>
-        </Link>
+        <Link to="/admin/dashboard">🏠 Dashboard</Link>
 
-        <Link to="/admin/orders">
-          <button style={{width:"100%",padding:"20px"}}>
-            📦 Manage Orders
-          </button>
-        </Link>
+        <Link to="/admin/foods">🍔 Food Management</Link>
 
-        <Link to="/admin/users">
-          <button style={{width:"100%",padding:"20px"}}>
-            👥 Users
-          </button>
-        </Link>
+        <Link to="/admin/orders">📦 Orders</Link>
+
+        <Link to="/admin/users">👥 Users</Link>
+
+        <button
+          className="logout-btn"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </div>
+
+      <div className="content">
+
+        <h1>Welcome, {admin?.name || "Administrator"} 👋</h1>
+
+        <p>
+          Manage your SwiftSwad application from the dashboard.
+        </p>
+
+        <div className="cards">
+
+          <Link to="/admin/foods" className="card">
+            <h2>🍔</h2>
+            <h3>Food Management</h3>
+            <p>Add, Edit and Delete Foods</p>
+          </Link>
+
+          <Link to="/admin/orders" className="card">
+            <h2>📦</h2>
+            <h3>Orders</h3>
+            <p>View and Update Customer Orders</p>
+          </Link>
+
+          <Link to="/admin/users" className="card">
+            <h2>👥</h2>
+            <h3>Users</h3>
+            <p>View Registered Users</p>
+          </Link>
+
+        </div>
 
       </div>
+
     </div>
   );
 }

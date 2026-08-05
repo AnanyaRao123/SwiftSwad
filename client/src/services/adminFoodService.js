@@ -1,7 +1,15 @@
 const API_URL = "http://localhost:5000/api/admin/foods";
 
+const getToken = () => {
+  return localStorage.getItem("adminToken");
+};
+
 export const getFoods = async () => {
-  const response = await fetch(API_URL);
+  const response = await fetch(API_URL, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+    },
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch foods");
@@ -15,6 +23,7 @@ export const addFood = async (food) => {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`,
     },
     body: JSON.stringify(food),
   });
@@ -27,6 +36,7 @@ export const updateFood = async (id, food) => {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`,
     },
     body: JSON.stringify(food),
   });
@@ -37,12 +47,20 @@ export const updateFood = async (id, food) => {
 export const deleteFood = async (id) => {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+    },
   });
 
   return await response.json();
 };
+
 export const getFoodById = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`);
+  const response = await fetch(`${API_URL}/${id}`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+    },
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch food");
@@ -50,4 +68,3 @@ export const getFoodById = async (id) => {
 
   return await response.json();
 };
-

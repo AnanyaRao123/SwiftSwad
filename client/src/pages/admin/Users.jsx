@@ -12,8 +12,9 @@ function Users() {
     try {
       const data = await getUsers();
       setUsers(data);
-    } catch (err) {
-      console.log(err);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to load users");
     }
   };
 
@@ -21,15 +22,23 @@ function Users() {
     <div style={{ padding: "30px" }}>
       <h2>Registered Users</h2>
 
-      <table border="1" cellPadding="10" style={{ width: "100%" }}>
+      <table
+        border="1"
+        cellPadding="10"
+        style={{
+          width: "100%",
+          borderCollapse: "collapse",
+          marginTop: "20px",
+        }}
+      >
         <thead>
           <tr>
-            <th>ID</th>
+            <th>User ID</th>
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
             <th>Address</th>
-            <th>Joined</th>
+            <th>Registered On</th>
           </tr>
         </thead>
 
@@ -41,7 +50,9 @@ function Users() {
               <td>{user.email}</td>
               <td>{user.phone}</td>
               <td>{user.address}</td>
-              <td>{new Date(user.created_at).toLocaleString()}</td>
+              <td>
+                {new Date(user.created_at).toLocaleString()}
+              </td>
             </tr>
           ))}
         </tbody>
