@@ -18,10 +18,16 @@ function Navbar() {
       <div className="logo">🍽️ SwiftSwad</div>
 
       <ul className="nav-links">
-        <li><Link to="/home">Home</Link></li>
-        <li><Link to="/menu">Menu</Link></li>
-        <li><Link to="/cart">Cart</Link></li>
-        <li><Link to="/orders">Orders</Link></li>
+        <li>
+          <Link to="/home">Home</Link>
+        </li>
+        <li>
+          <Link to="/cart">Cart</Link>
+        </li>
+
+        <li>
+          <Link to="/orders">Orders</Link>
+        </li>
       </ul>
 
       <div className="user-section">

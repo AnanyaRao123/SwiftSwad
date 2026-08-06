@@ -1,0 +1,62 @@
+.admin-orders{
+    padding:40px;
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+.admin-orders h1{
+    color:#ff5722;
+    margin-bottom:30px;
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.orders-table th{
+    background:#ff5722;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.orders-table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.orders-table tr:hover{
+    background:#fafafa;
+}
+
+.orders-table select{
+    padding:8px 12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    cursor:pointer;
+    font-size:14px;
+    outline:none;
+}
+
+.orders-table select:focus{
+    border-color:#ff5722;
+}
+
+@media(max-width:768px){
+
+.admin-orders{
+    padding:20px;
+    overflow-x:auto;
+}
+
+.orders-table{
+    min-width:700px;
+}
+
+}

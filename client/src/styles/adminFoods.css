@@ -1,0 +1,87 @@
+.admin-foods{
+    padding:40px;
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+.foods-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.foods-header h1{
+    color:#ff5722;
+}
+
+.add-food-btn{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.add-food-btn:hover{
+    background:#218838;
+}
+
+.foods-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.foods-table th{
+    background:#ff5722;
+    color:white;
+    padding:15px;
+}
+
+.foods-table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.foods-table tr:hover{
+    background:#f9f9f9;
+}
+
+.food-img{
+    width:70px;
+    height:70px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.edit-btn{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:8px;
+}
+
+.edit-btn:hover{
+    background:#0056b3;
+}
+
+.delete-btn{
+    background:crimson;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:darkred;
+}

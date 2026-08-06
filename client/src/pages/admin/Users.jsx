@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getUsers } from "../../services/adminUserService";
+import "../../styles/adminUsers.css";
 
 function Users() {
   const [users, setUsers] = useState([]);
@@ -19,18 +20,12 @@ function Users() {
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h2>Registered Users</h2>
+    <div className="admin-users">
 
-      <table
-        border="1"
-        cellPadding="10"
-        style={{
-          width: "100%",
-          borderCollapse: "collapse",
-          marginTop: "20px",
-        }}
-      >
+      <h1>Registered Users</h1>
+
+      <table className="users-table">
+
         <thead>
           <tr>
             <th>User ID</th>
@@ -43,20 +38,43 @@ function Users() {
         </thead>
 
         <tbody>
-          {users.map((user) => (
-            <tr key={user.user_id}>
-              <td>{user.user_id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-              <td>{user.phone}</td>
-              <td>{user.address}</td>
-              <td>
-                {new Date(user.created_at).toLocaleString()}
-              </td>
+
+          {users.length > 0 ? (
+
+            users.map((user) => (
+
+              <tr key={user.user_id}>
+
+                <td>{user.user_id}</td>
+
+                <td>{user.name}</td>
+
+                <td>{user.email}</td>
+
+                <td>{user.phone}</td>
+
+                <td>{user.address}</td>
+
+                <td>
+                  {new Date(user.created_at).toLocaleString()}
+                </td>
+
+              </tr>
+
+            ))
+
+          ) : (
+
+            <tr>
+              <td colSpan="6">No Users Found</td>
             </tr>
-          ))}
+
+          )}
+
         </tbody>
+
       </table>
+
     </div>
   );
 }

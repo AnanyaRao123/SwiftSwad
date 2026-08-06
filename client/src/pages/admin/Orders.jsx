@@ -4,8 +4,14 @@ import {
   updateOrderStatus,
 } from "../../services/adminOrderService";
 
+import "../../styles/adminOrders.css";
+
 function Orders() {
   const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    loadOrders();
+  }, []);
 
   const loadOrders = async () => {
     try {
@@ -13,27 +19,31 @@ function Orders() {
       setOrders(data);
     } catch (err) {
       console.log(err);
+      alert("Failed to load orders");
     }
   };
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
-
   const handleStatus = async (id, status) => {
-    await updateOrderStatus(id, status);
-    loadOrders();
+    try {
+      await updateOrderStatus(id, status);
+      loadOrders();
+    } catch (err) {
+      console.log(err);
+      alert("Failed to update status");
+    }
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h2>Manage Orders</h2>
+    <div className="admin-orders">
 
-      <table border="1" cellPadding="10" style={{ width: "100%" }}>
+      <h1>Manage Orders</h1>
+
+      <table className="orders-table">
+
         <thead>
           <tr>
             <th>Order ID</th>
-            <th>User</th>
+            <th>Customer</th>
             <th>Total</th>
             <th>Status</th>
             <th>Date</th>
@@ -41,29 +51,59 @@ function Orders() {
         </thead>
 
         <tbody>
-          {orders.map((order) => (
-            <tr key={order.order_id}>
-              <td>{order.order_id}</td>
-              <td>{order.name}</td>
-              <td>₹{order.total_amount}</td>
-              <td>
-                <select
-                  value={order.status}
-                  onChange={(e) =>
-                    handleStatus(order.order_id, e.target.value)
-                  }
-                >
-                  <option>Pending</option>
-                  <option>Preparing</option>
-                  <option>Out for Delivery</option>
-                  <option>Delivered</option>
-                </select>
+
+          {orders.length > 0 ? (
+
+            orders.map((order) => (
+
+              <tr key={order.order_id}>
+
+                <td>{order.order_id}</td>
+
+                <td>{order.name}</td>
+
+                <td>₹{order.total_amount}</td>
+
+                <td>
+
+                  <select
+                    value={order.status}
+                    onChange={(e) =>
+                      handleStatus(order.order_id, e.target.value)
+                    }
+                  >
+                    <option>Pending</option>
+                    <option>Preparing</option>
+                    <option>Out for Delivery</option>
+                    <option>Delivered</option>
+                  </select>
+
+                </td>
+
+                <td>
+                  {new Date(order.created_at).toLocaleString()}
+                </td>
+
+              </tr>
+
+            ))
+
+          ) : (
+
+            <tr>
+
+              <td colSpan="5">
+                No Orders Found
               </td>
-              <td>{new Date(order.created_at).toLocaleString()}</td>
+
             </tr>
-          ))}
+
+          )}
+
         </tbody>
+
       </table>
+
     </div>
   );
 }
