@@ -1,16 +1,32 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/authService";
+import { adminLogin } from "../services/adminAuthService";
 import "../styles/login.css";
 import loginImage from "../assets/images/login-banner.jpg";
 
 function Login() {
   const navigate = useNavigate();
 
+  const [role, setRole] = useState("user");
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+
+  useEffect(() => {
+    const user = localStorage.getItem("user");
+    const admin = localStorage.getItem("admin");
+
+    if (user) {
+      navigate("/home");
+    }
+
+    if (admin) {
+      navigate("/admin/dashboard");
+    }
+  }, [navigate]);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,17 +39,28 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await loginUser(formData);
+      if (role === "user") {
+        const response = await loginUser(formData);
 
-      // Store JWT Token
-      localStorage.setItem("token", response.token);
+        localStorage.setItem("token", response.token);
+        localStorage.setItem("user", JSON.stringify(response.user));
 
-      // Store Logged-in User
-      localStorage.setItem("user", JSON.stringify(response.user));
+        alert(response.message);
 
-      alert(response.message);
+        navigate("/home");
+      } else {
+        const response = await adminLogin(
+          formData.email,
+          formData.password
+        );
 
-      navigate("/home");
+        localStorage.setItem("adminToken", response.token);
+        localStorage.setItem("admin", JSON.stringify(response.admin));
+
+        alert(response.message);
+
+        navigate("/admin/dashboard");
+      }
     } catch (error) {
       alert(error.message);
     }
@@ -41,18 +68,45 @@ function Login() {
 
   return (
     <div className="login-container">
+
       <div className="login-left">
         <img src={loginImage} alt="Food" />
       </div>
 
       <div className="login-right">
+
         <h1>SwiftSwad</h1>
 
         <h2>Welcome Back</h2>
 
-        <p>Login to continue ordering delicious food.</p>
+        <p>Login to continue.</p>
+
+        <div className="role-selector">
+
+          <label>
+            <input
+              type="radio"
+              value="user"
+              checked={role === "user"}
+              onChange={() => setRole("user")}
+            />
+            User
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              value="admin"
+              checked={role === "admin"}
+              onChange={() => setRole("admin")}
+            />
+            Admin
+          </label>
+
+        </div>
 
         <form onSubmit={handleSubmit}>
+
           <input
             type="email"
             name="email"
@@ -74,15 +128,20 @@ function Login() {
           <button type="submit">
             Login
           </button>
+
         </form>
 
-        <p className="register-text">
-          Don't have an account?{" "}
-          <Link to="/register">
-            Register
-          </Link>
-        </p>
+        {role === "user" && (
+          <p className="register-text">
+            Don't have an account?{" "}
+            <Link to="/register">
+              Register
+            </Link>
+          </p>
+        )}
+
       </div>
+
     </div>
   );
 }

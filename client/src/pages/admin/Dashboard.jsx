@@ -9,7 +9,7 @@ function Dashboard() {
     localStorage.removeItem("adminToken");
     localStorage.removeItem("admin");
 
-    navigate("/admin/login");
+    navigate("/login");
   };
 
   return (

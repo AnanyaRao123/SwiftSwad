@@ -66,3 +66,22 @@ form button:hover{
     font-weight:bold;
     margin-left:5px;
 }
+.role-selector{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:20px 0;
+    font-size:16px;
+    font-weight:600;
+}
+
+.role-selector label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+}
+
+.role-selector input{
+    accent-color:#ff5722;
+}
