@@ -23,6 +23,9 @@ SwiftSwad is a full-stack food delivery web application developed using React, N
 - Order History
 - Responsive Design
 
+## Project Link
+- https://swiftswad.netlify.app/
+  
 ## Project Structure
 ```
 SwiftSwad
