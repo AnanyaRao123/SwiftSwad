@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:5000/api/admin/foods";
-
+const API_URL = `${import.meta.env.VITE_API_URL}/admin/foods`;
 const getToken = () => {
   return localStorage.getItem("adminToken");
 };
